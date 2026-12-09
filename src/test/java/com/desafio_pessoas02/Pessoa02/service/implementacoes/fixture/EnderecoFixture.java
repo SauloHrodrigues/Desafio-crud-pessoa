@@ -1,8 +1,5 @@
 package com.desafio_pessoas02.Pessoa02.service.implementacoes.fixture;
 
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.dtos.EnderecoRequest;
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.dtos.EnderecoResponse;
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.model.EnderecoEntity;
 
 import java.util.ArrayList;
 import java.util.List;

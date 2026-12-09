@@ -23,6 +23,7 @@ public class PessoaModel {
     private String nome;
     private LocalDate dataDeNascimento;
     private String cpf;
+    @Builder.Default
     @OneToMany(
             mappedBy = "pessoa",
             cascade = CascadeType.ALL,

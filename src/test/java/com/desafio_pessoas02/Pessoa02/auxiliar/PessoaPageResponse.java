@@ -1,6 +1,8 @@
 package com.desafio_pessoas02.Pessoa02.auxiliar;
 
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.dtos.PessoaResponse;
+
+
+import com.desafio_pessoas02.Pessoa02.web.dtos.PessoaResponse;
 
 import java.util.List;
 

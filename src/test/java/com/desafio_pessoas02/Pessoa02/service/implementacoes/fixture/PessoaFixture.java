@@ -1,9 +1,5 @@
 package com.desafio_pessoas02.Pessoa02.service.implementacoes.fixture;
 
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.dtos.PessoaRequest;
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.dtos.PessoaResponse;
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.model.EnderecoEntity;
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.model.PessoaEntity;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

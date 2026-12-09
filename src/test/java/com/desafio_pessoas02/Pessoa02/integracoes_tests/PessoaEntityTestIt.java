@@ -1,24 +1,5 @@
 package com.desafio_pessoas02.Pessoa02.integracoes_tests;
 
-import com.desafio_pessoas02.Pessoa02.auxiliar.PessoaPageResponse;
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.dtos.PessoaAtualizada;
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.dtos.PessoaRequest;
-import com.desafio_pessoas02.Pessoa02.codigo_antigo.dtos.PessoaResponse;
-import com.desafio_pessoas02.Pessoa02.service.implementacoes.fixture.PessoaFixture;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.jdbc.Sql;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 
 
