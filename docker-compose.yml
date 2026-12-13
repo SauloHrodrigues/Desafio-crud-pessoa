@@ -1,6 +1,7 @@
 services:
   app:
-    build: .
+    build:
+      context: ./backend
     container_name: app_pessoa
     restart: unless-stopped
     ports:

@@ -1,277 +1,204 @@
-# API Desafio Pessoa Versão 2
+# Desafio CRUD Pessoa — Monorepo
 
-A API foi desenvolvida para gerenciar o cadastro de Pessoas e seus repectivos endereços. 
-Seu contexto de desenvolvimento é o exercício e desafio
-de boas práticas de programação orientada a objeto, bem como a aplicação das arquiteturas de mercado.
-Boas práticas utilizando padrões de projeto, princípios SOLID e conceitos de Clean Code, além do desenvolvimento de testes unitários e automatizados utilizando JUnit e Mockito.
+API REST para gerenciamento de pessoas e seus respectivos endereços, desenvolvida como projeto prático de engenharia de software, com foco em Clean Architecture, princípios SOLID, Clean Code e boas práticas de programação orientada a objetos.
 
----
+O repositório está organizado para receber uma aplicação full stack. Atualmente, o backend está disponível e o frontend React está previsto como evolução futura.
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias utilizadas
 
 ![Java](https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
-![MapStruct](https://img.shields.io/badge/MapStruct-FF6C37?style=for-the-badge&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
-![JUnit 5](https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white)
-![Mockito](https://img.shields.io/badge/Mockito-DB7093?style=for-the-badge&logo=mockito&logoColor=white)
 
----
-## Do Banco de Dados
+- Java 21 e Spring Boot
+- Spring Data JPA e Spring Data MongoDB
+- PostgreSQL e MongoDB
+- Apache Kafka (infraestrutura disponível; integração ainda não validada)
+- Docker e Docker Compose
+- Maven Wrapper, MapStruct e Lombok
+- JUnit e Mockito
+- Swagger / OpenAPI
 
-O projeto faz uso do **H2 banco de dados em memória**, não necessitando de
-qualquer configuraçã:
+## Arquitetura
 
-**Obs.** A definição do banco foi determinada no escopo do projeto;
+O backend adota uma organização baseada em Clean Architecture, buscando separar as regras de negócio dos detalhes de infraestrutura e da interface HTTP.
 
----
+| Camada | Responsabilidade |
+|---|---|
+| Core / Domain | Entidades, regras de domínio e exceções |
+| Core / Application | Casos de uso e contratos de gateways |
+| Infrastructure | Implementações de gateways, persistência e mapeamentos |
+| Web | Controllers, DTOs, facades e tratamento de exceções |
+| Configuration | Configuração e composição das dependências |
 
-## Estrutura do projeto
+## Estrutura do monorepo
 
-O projeto tem duas entidades. Pessoa e Endereço, com a seguite estrutura:
+```text
+Desafio-crud-pessoa/
+├── backend/
+│   ├── .mvn/
+│   ├── src/
+│   │   ├── main/
+│   │   └── test/
+│   ├── Dockerfile
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   └── pom.xml
+├── .env.example
+├── .gitattributes
+├── .gitignore
+├── docker-compose.yml
+├── LICENSE
+└── README.md
+```
 
-````
-{
-  "nome": "Paulo Silva",
-  "dataDeNascimento": "1954-07-29",
-  "cpf": "123.456.789-09",
-  "enderecoEntities": [
-    {
-      "rua": "Rua das Flores",
-      "numero": "123",
-      "bairro": "Centro",
-      "cidade": "São Paulo",
-      "estado": "SP",
-      "cep": "01000-000",
-      "enderecoPrincipal": true
-    }
-  ````
-Salienta-se que uma pessoaEntity tem uma lista de endereços, sendo que, apenas um desses, pode ser o principal.
+A pasta `frontend/` será adicionada em uma etapa futura. O arquivo `.env` é criado localmente e não deve ser versionado.
 
-As ações possibilitadas pelo CUD são:
+## Pré-requisitos
 
-#### * Criar uma nova pessoaEntity:
+- Git
+- Docker com Docker Compose
+- Java 21 (para execução local do backend)
+- IntelliJ IDEA ou outra IDE Java (opcional)
 
-Para criar uma nova pessoaEntity deve-se acessar o seguinte **endpoint**:
+Não é necessário instalar o Maven globalmente: o projeto fornece o Maven Wrapper.
 
-````
- POST - http://localhost:8080/pessoashttp://localhost:8080/pessoaEntities
-```` 
+## Configuração do ambiente
 
-Enviando no body da requisição um objeto com a seguinte estrutura:
-
-````
-{
-  "nome": "Maria Antonieta da Silva",
-  "dataDeNascimento": "1978-09-12",
-  "cpf": "123.456.789-09",
-  "enderecoEntities": [
-    {
-      "rua": "Av. Brasil",
-      "numero": "100",
-      "bairro": "copacabana",
-      "cidade": "Rio de Janeiro",
-      "estado": "RJ",
-      "cep": "20000-000",
-      "enderecoPrincipal": true 
-    }
-  ]
-}
-````
-
-Ressaltasse, no objeto acima, que todos os atributos são obrigatórios 
-e endereço trata-se de uma lista, não podendo ser vazia; 
-
-O **endpoit** ora em comento tem como resposta um status code 201 created acrecentado do 
-seguinte objeto:
-
-````
-    {
-  "id": 0,
-  "nome": "string",
-  "dataDeNascimento": "2026-01-07",
-  "cpf": "string",
-  "enderecoEntities": [
-    {
-      "id": 0,
-      "rua": "string",
-      "numero": "string",
-      "bairro": "string",
-      "cidade": "string",
-      "estado": "string",
-      "cep": "string",
-      "enderecoPrincipal": true
-    }
-  ]
-````
-
-#### Listar pessoaEntities do banco
-
-Para obter todas as pessoaEntities cadastradas no banco, deve-se utilizar
-o seguinte **endpoint**
-
-````
- GET - http://localhost:8080/pessoashttp://localhost:8080/pessoaEntities
-```` 
-Esse endpoint dispensa o envio de qualquer objeto ou atributo
-em seu corpo, retornando ao cliente o seguinte objeto:
-
-````
-**{
-  "totalElements": 0,
-  "totalPages": 0,
-  "first": true,
-  "last": true,
-  "size": 0,
-  "content": [
-    {
-      "id": 0,
-      "nome": "string",
-      "dataDeNascimento": "2026-01-07",
-      "cpf": "string",
-      "enderecoEntities": [
-        {
-          "id": 0,
-          "rua": "string",
-          "numero": "string",
-          "bairro": "string",
-          "cidade": "string",
-          "estado": "string",
-          "cep": "string",
-          "enderecoPrincipal": true
-        }
-      ]
-    }
-  ],
-  "number": 0,
-  "sort": {
-    "empty": true,
-    "sorted": true,
-    "unsorted": true
-  },
-  "numberOfElements": 0,
-  "pageable": {
-    "offset": 0,
-    "sort": {
-      "empty": true,
-      "sorted": true,
-      "unsorted": true
-    },
-    "pageNumber": 0,
-    "pageSize": 0,
-    "paged": true,
-    "unpaged": true
-  },
-  "empty": true
-}**
-````
-
-#### Retornar idade da pessoaEntity
-
-O **endpoint** para retormar a idade da pessoaEntity é o segunte:
-
-````
- GET - http://localhost:8080/pessoaEntities/id/mostrar_idade
-````
-
-Esse endpoint dipensa envio de objeto no body, nessessitando
-apenas o envio do id (**identificador da pessoaEntity no banco**), na **URL**.
-
-A resposta desse endpoint é o seguinte objeto, com **status code 200**:
-
-````
-{
-  "id": 0,
-  "nome": "string",
-  "cpf": "string",
-  "dataDeNascimento": "2026-01-07",
-  "idade": 0
-}
-
-````
-
-#### Atualizar uma pessoaEntity
-
-Para **Atualizar** uma pessoaEntity deve-se acessar o seguinte **endpoint**:
-
-````
- PACTH - http://localhost:8080/pessoaEntities/id
-```` 
-
-Enviando o id da pessoaEntity na **URL**, e no body da requisição um objeto com a seguinte estrutura:
-
-````
-{
-  "nome": "string",
-  "dataDeNascimento": "2026-01-07",
-  "cpf": "string",
-  "enderecoEntities": [
-    {
-      "id": 0,
-      "rua": "string",
-      "numero": "string",
-      "bairro": "string",
-      "cidade": "string",
-      "estado": "string",
-      "cep": "string",
-      "endrecoPrincipal": true
-    }
-  ]
-}
-````
-Importante ressaltar, que todos os atributos, para atualização, 
-são opcionais, sendo alterados apenas os enviados.
-
-**Observação importante**:
-
-````
-Caso queira alterar um dos endereços, o id do mesmo deve estar no
-copo da requisição. Caso contrário, o endereço não será atualizado.
-````
-#### deletar
-
-Para apagar uma pessoaEntity do banco deve-se utilizar o seguinte endpoint:
-
-````
- DELETE - http://localhost:8080/pessoaEntities/id
-````
-Esse endpoint não retorna qualquer objeto. Apenas status code 204.
-
----
-
-## Execução 
-
-O projeto poderá ser executado pela ide dando o play ou pelo terminal, com o seguinte comamdo:
+Clone o repositório:
 
 ```bash
-mvn spring-boot:run
+git clone https://github.com/SauloHrodrigues/Desafio-crud-pessoa.git
+cd Desafio-crud-pessoa
 ```
----
 
-## Testes
+Na raiz do projeto, utilizando Git Bash ou terminal compatível:
 
-O projeto conta com testes unitários e integrados;
+```bash
+cp .env.example .env
+```
 
-* Executando os testes unitários:
+Preencha o arquivo `.env` com os valores do seu ambiente:
 
-Na raiz do projeto execute: 
-```bash     mvn test```
+| Variável | Finalidade |
+|---|---|
+| POSTGRES_DB | Nome do banco PostgreSQL |
+| POSTGRES_USER | Usuário PostgreSQL |
+| POSTGRES_PASSWORD | Senha PostgreSQL |
+| MONGO_USERNAME | Usuário MongoDB |
+| MONGO_PASSWORD | Senha MongoDB |
+| MONGO_PORT | Porta publicada do MongoDB |
+| MONGO_DATABASE | Banco MongoDB |
 
-* Executando os testes integrados:
+Não compartilhe nem versione credenciais reais.
 
-Na raiz do projeto execute: 
-```bash     mvn clean install```
+## Execução com Docker Compose
 
-## Considerações finais
+Na raiz do monorepo, após configurar o `.env`:
 
+```bash
+docker compose up -d --build
+```
 
-##### Projeto no GitHub: https://github.com/SauloHrodrigues/Desafio_Votacao_V2.git
+Verifique os serviços:
 
-## Autor:
+```bash
+docker compose ps
+```
 
-### Nome: Saulo Henrique Rodrigues
+Acompanhe os logs do backend:
 
-##### LinkedIn: https://www.linkedin.com/in/saulohenriquerodrigues/
+```bash
+docker compose logs -f app
+```
 
-##### Swagger: http://localhost:8080/swagger-ui.html
+Para encerrar os serviços sem remover os volumes:
 
+```bash
+docker compose down
+```
+
+## Execução local do backend
+
+Para executar o backend fora do Docker, mantenha os serviços de infraestrutura ativos e pare o container da aplicação:
+
+```bash
+docker compose up -d postgres mongodb kafka zookeeper
+docker compose stop app
+cd backend
+```
+
+No Windows, utilizando Git Bash:
+
+```bash
+./mvnw.cmd spring-boot:run
+```
+
+No Linux ou macOS:
+
+```bash
+./mvnw spring-boot:run
+```
+
+No IntelliJ IDEA, abra a pasta `backend`, configure o SDK Java 21 e execute a classe `Pessoa02Application`. Utilize a pasta `backend` como diretório de trabalho e o perfil padrão para execução local.
+
+O backend lê o `.env` localizado na raiz do monorepo. O perfil Docker utiliza os nomes dos serviços da rede interna do Compose.
+
+## Documentação da API
+
+- URL base: http://localhost:8080
+- Swagger UI: http://localhost:8080/swagger-ui/index.html
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/api/pessoas` | Cadastrar uma pessoa |
+| GET | `/api/pessoas` | Listar pessoas |
+| GET | `/api/pessoas/{id}/mostrar_idade` | Consultar a idade de uma pessoa |
+| PUT | `/api/pessoas/{id}` | Atualizar uma pessoa |
+| DELETE | `/api/pessoas/{id}` | Excluir uma pessoa |
+| GET | `/api/pessoas/logs` | Consultar logs |
+
+Consulte o Swagger para verificar os parâmetros, os esquemas de requisição e resposta e os códigos HTTP de cada operação.
+
+## Persistência e mensageria
+
+- **PostgreSQL:** persistência relacional dos dados de pessoas e endereços.
+- **MongoDB:** armazenamento dos registros de logs da aplicação.
+- **Apache Kafka:** infraestrutura de mensageria disponível no Docker Compose. A publicação e o consumo de eventos pela aplicação ainda precisam ser validados.
+
+## Testes automatizados
+
+O projeto contém fontes de testes e utiliza JUnit e Mockito. Para executar os testes descobertos pelo Maven, mantenha a infraestrutura disponível e execute a partir da pasta `backend`:
+
+```bash
+# Windows / Git Bash
+./mvnw.cmd clean test
+
+# Linux / macOS
+./mvnw clean test
+```
+
+Na validação da migração para monorepo, a compilação e o teste de inicialização do contexto Spring foram concluídos com sucesso. Apenas um teste foi executado nessa validação. A descoberta dos demais testes e o isolamento do banco de testes ainda precisam ser revisados. Utilize bancos de desenvolvimento ou teste, nunca dados de produção.
+
+## Evoluções futuras
+
+- Desenvolvimento do frontend com React.
+- Integração do frontend com a API REST.
+- Validação da publicação e do consumo de eventos com Kafka.
+- Revisão e ampliação dos testes automatizados.
+- Isolamento do ambiente de testes.
+
+## Licença
+
+Consulte o arquivo [LICENSE](LICENSE).
+
+## Autor
+
+**Saulo Henrique Rodrigues**
+
+- [GitHub — Desafio CRUD Pessoa](https://github.com/SauloHrodrigues/Desafio-crud-pessoa)
+- [LinkedIn](https://www.linkedin.com/in/saulohenriquerodrigues/)
