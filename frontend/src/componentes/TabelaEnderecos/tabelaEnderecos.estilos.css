@@ -1,0 +1,30 @@
+.tabela-enderecos {
+   width: 100%;
+   margin: 5px 0;
+   font-size: 14px;
+   color: #ca7979
+}
+
+.tabela-enderecos caption {
+   font-weight: bold;
+   margin: 0 0 5px 5px;
+   text-align: left;
+   color: #ca7979;
+   font-size: 16px;
+}
+
+.tabela-enderecos thead {
+   font-weight: bold;
+   text-align: left;
+   color: #ca7979;
+   margin:0 0 25px 0;
+}
+
+.tabela-enderecos-container {
+   width: 100%;
+   border: 2px solid #ca7979;
+   background-color: #3c2f2f;
+   color: #ca7979
+   overflow-x: auto;
+   margin: 0 0 25px 0;
+}

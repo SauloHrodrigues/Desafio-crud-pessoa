@@ -1,0 +1,73 @@
+.form-cadastro {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 5px;
+   padding: 20px;
+   box-sizing: border-box;
+
+   border-radius: 5px;
+   width: 800pt;
+   max-width: 70%;
+   background-color: #ddad86;
+}
+
+.form-uma-coluna {
+   grid-column: 1 / -1;
+}
+
+.tabela-enderecos {
+   align-items: center;
+}
+
+button {
+     margin-top: 15px;
+   padding: 10px 20px;
+   background-color: #3c2f2f;
+   color: #ddad86;
+   font-size: 18px;
+   border: none;
+   border-radius: 16px;
+   cursor: pointer;
+}
+
+.botao-submit {
+   width: 100%;
+
+}
+
+.mensagem {
+   width: 100%;
+   padding: 12px;
+   border-radius: 5px;
+   text-align: center;
+   font-weight: 500;
+   font-size: 16px;
+   box-sizing: border-box;
+}
+
+.mensagem.sucesso {
+   width: 100%;
+   background-color: #dcfce7;
+   color: #166534;
+   border: 1px solid #86efac;
+}
+
+.mensagem.erro {
+   width: 100%;
+   background-color: #fee2e2;
+   color: #991b1b;
+   border: 1px solid #fca5a5;
+}
+
+.botao-fechar-mensagem {
+   position: absolute;
+   right: 8px;
+   top: 50%;
+   transform: translateY(-50%);
+   background: transparent;
+   border: none;
+   color: inherit;
+   font-size: 24px;
+   cursor: pointer;
+   padding: 4px 8px;
+}
