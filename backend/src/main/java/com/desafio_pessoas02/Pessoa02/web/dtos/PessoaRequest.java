@@ -2,9 +2,11 @@ package com.desafio_pessoas02.Pessoa02.web.dtos;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
 import org.hibernate.validator.constraints.br.CPF;
 
 import java.time.LocalDate;
@@ -19,6 +21,7 @@ public record PessoaRequest(
         @Schema(description = "Data de nascimento.", example = "1954-07-29")
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
         @NotNull(message = "A data de de nascimento é campo de preenchimento obrigatório.")
+        @PastOrPresent(message = "A data de nascimento não pode ser futura.")
         LocalDate dataDeNascimento,
 
         @Schema(description = "CPF da pessoa.", example = "123.456.789-09")
@@ -42,7 +45,7 @@ public record PessoaRequest(
     ]
     """
         )
-        @NotNull(message = "É nessessário informar pelo menos um endereço.")
+        @Valid
         @NotEmpty(message = "É necessário informar pelo menos um endereço.")
         List<EnderecoRequest> enderecos
 ) {

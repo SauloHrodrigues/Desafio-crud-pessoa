@@ -2,6 +2,7 @@ package com.desafio_pessoas02.Pessoa02.web.dtos;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Schema(description = "Objeto para receber um novo endereço.")
 public record EnderecoRequest(
@@ -31,7 +32,7 @@ public record EnderecoRequest(
         String cep,
 
         @Schema(description = "Esse endereço é o principal?", example = "true ou false")
-        @NotBlank(message = "Esse endereço é o principal?, é campo de preenchimento obrigatório.")
-        boolean enderecoPrincipal
+        @NotNull(message = "Informe se o endereço é o principal.")
+        Boolean enderecoPrincipal
 ) {
 }

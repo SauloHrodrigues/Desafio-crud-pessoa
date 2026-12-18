@@ -23,10 +23,10 @@ public class PessoaController {// implements PessoaSwaggerI {
     private final PessoaFacade service;
 
     @PostMapping
-    public ResponseEntity<Map<String, PessoaResponse>> criar(@RequestBody PessoaRequest request) {
-        Map<String, PessoaResponse> reponse = new HashMap<>();
-        reponse.put("Pessoa criada", service.criar(request));
-        return ResponseEntity.status(HttpStatus.OK).body(reponse);
+    public ResponseEntity<Map<String, PessoaResponse>> criar(@RequestBody @Valid PessoaRequest request) {
+        Map<String, PessoaResponse> response = new HashMap<>();
+        response.put("Pessoa criada", service.criar(request));
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping
